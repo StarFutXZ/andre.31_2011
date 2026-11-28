@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- [EDITAR] Título da aba do navegador -->
-    <title>Tomás Ferreira — Links</title>
+    <title>André — Links</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 
     <style>
         :root {
-            /* Superfícies & Fundo (reforçadas para legibilidade sobre vídeo) */
+            /* Superfícies & Fundo */
             --bg-canvas: #07080c;
             --bg-surface: rgba(14, 16, 23, 0.80);
             --bg-surface-elevated: rgba(24, 27, 38, 0.88);
@@ -31,12 +31,10 @@
             --text-secondary: #b0b6c8;
             --text-muted: #7a8196;
 
-            /* Acento Editorial Subtil (Indigo / Violeta suave) */
+            /* Acento Editorial Subtil */
             --accent: #818cf8;
             --accent-soft: rgba(129, 140, 248, 0.18);
             --accent-glow: rgba(99, 102, 241, 0.26);
-            --success: #34d399;
-            --success-soft: rgba(52, 211, 153, 0.18);
 
             /* Raios & Ritmo */
             --radius-panel: 26px;
@@ -139,7 +137,6 @@
             animation: driftBottom 22s var(--ease-out) infinite alternate;
         }
 
-        /* Textura subtil de grelha + micro-grão sem dependências externas */
         .ambient-grid {
             position: absolute;
             inset: 0;
@@ -322,28 +319,6 @@
             box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
-        /* Cartão Principal em Destaque */
-        .link-item--featured {
-            padding: 0.98rem 1.05rem;
-            background: linear-gradient(
-                135deg,
-                rgba(129, 140, 248, 0.20) 0%,
-                rgba(14, 17, 26, 0.68) 100%
-            );
-            border-color: var(--border-accent);
-            box-shadow: 0 8px 26px -12px var(--accent-glow);
-        }
-
-        .link-item--featured:hover {
-            background: linear-gradient(
-                135deg,
-                rgba(129, 140, 248, 0.28) 0%,
-                rgba(20, 24, 36, 0.78) 100%
-            );
-            border-color: rgba(165, 180, 252, 0.6);
-            box-shadow: 0 14px 30px -10px var(--accent-glow);
-        }
-
         .link-main {
             display: flex;
             align-items: center;
@@ -367,12 +342,6 @@
                 background-color 0.25s var(--ease-out),
                 border-color 0.25s var(--ease-out),
                 color 0.25s var(--ease-out);
-        }
-
-        .link-item--featured .link-icon-box {
-            background: var(--accent-soft);
-            border-color: rgba(129, 140, 248, 0.42);
-            color: #c7d2fe;
         }
 
         .link-item:hover .link-icon-box {
@@ -426,45 +395,6 @@
         .link-item:hover .link-trailing {
             color: var(--text-primary);
             transform: translateX(2px);
-        }
-
-        /* Estado de Confirmação ao Copiar E-mail */
-        .link-item--copied {
-            background: var(--success-soft) !important;
-            border-color: rgba(52, 211, 153, 0.5) !important;
-        }
-
-        .link-item--copied .link-icon-box {
-            background: rgba(52, 211, 153, 0.22);
-            border-color: rgba(52, 211, 153, 0.45);
-            color: var(--success);
-        }
-
-        .link-item--copied .link-title,
-        .link-item--copied .link-trailing {
-            color: var(--success);
-        }
-
-        .copy-badge {
-            padding: 0.2rem 0.55rem;
-            border-radius: var(--radius-pill);
-            font-size: 0.72rem;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            color: var(--text-secondary);
-            transition: all 0.2s var(--ease-out);
-        }
-
-        .link-item:hover .copy-badge {
-            border-color: rgba(255, 255, 255, 0.18);
-            color: var(--text-primary);
-        }
-
-        .link-item--copied .copy-badge {
-            background: rgba(52, 211, 153, 0.20);
-            border-color: rgba(52, 211, 153, 0.4);
-            color: var(--success);
         }
 
         /* Separador & Rodapé Social */
@@ -544,14 +474,7 @@
 </head>
 <body>
 
-    <!-- =====================================================================
-         [EDITAR VÍDEO DE FUNDO]
-         Coloca aqui o link direto ou o caminho relativo do teu ficheiro .mp4
-         Exemplos:
-         - Ficheiro na mesma pasta do index.html: src="fundo.mp4"
-         - Ficheiro numa subpasta: src="assets/fundo.mp4"
-         - URL direto para um .mp4: src="https://exemplo.com/meu-video.mp4"
-         ===================================================================== -->
+    <!-- [EDITAR VÍDEO DE FUNDO] Coloca o nome ou link direto do teu ficheiro .mp4 -->
     <video
         class="bg-video"
         src="fundo.mp4"
@@ -585,41 +508,24 @@
             </div>
 
             <!-- [EDITAR] O teu nome -->
-            <h1 class="profile-name">Tomás Ferreira</h1>
+            <h1 class="profile-name">André</h1>
 
-            <!-- [EDITAR] O teu @handle e indicação curta -->
+            <!-- [EDITAR] O teu @handle -->
             <div class="profile-meta">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>@tomasferreira</span>
+                <span>@andre.31_2011</span>
             </div>
 
             <!-- [EDITAR] A tua bio curta -->
             <p class="profile-bio">
-                <!-- [EDITAR] -->
                 Produto digital, interfaces limpas e projetos pessoais. Tudo o que estou a construir num só lugar.
             </p>
         </header>
 
         <!-- LINKS -->
         <nav class="links-stack" aria-label="Links principais">
-            <!-- [EDITAR] Botão principal em destaque -->
-            <a href="https://exemplo.com" target="_blank" rel="noopener noreferrer" class="link-item link-item--featured">
-                <span class="link-main">
-                    <span class="link-icon-box">
-                        <i class="fa-solid fa-arrow-up-right-dots"></i>
-                    </span>
-                    <span class="link-copy">
-                        <span class="link-title">Projeto em Destaque</span>
-                        <span class="link-subtitle">Explora o meu trabalho mais recente</span>
-                    </span>
-                </span>
-                <span class="link-trailing">
-                    <i class="fa-solid fa-arrow-up-right"></i>
-                </span>
-            </a>
-
-            <!-- [EDITAR] Link secundário 1 -->
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-item">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/andre.31_2011?lqvp=MTRpOXZrd2ZxbzU5NA==" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
                         <i class="fa-brands fa-instagram"></i>
@@ -634,15 +540,15 @@
                 </span>
             </a>
 
-            <!-- [EDITAR] Link secundário 2 -->
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="link-item">
+            <!-- TikTok -->
+            <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
-                        <i class="fa-brands fa-youtube"></i>
+                        <i class="fa-brands fa-tiktok"></i>
                     </span>
                     <span class="link-copy">
-                        <span class="link-title">YouTube</span>
-                        <span class="link-subtitle">Vídeos longos, tutoriais e reviews</span>
+                        <span class="link-title">TikTok</span>
+                        <span class="link-subtitle">Vídeos curtos, novidades e conteúdo diário</span>
                     </span>
                 </span>
                 <span class="link-trailing">
@@ -650,8 +556,8 @@
                 </span>
             </a>
 
-            <!-- [EDITAR] Link secundário 3 -->
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-item">
+            <!-- [EDITAR] GitHub -->
+            <a href="https://github.com/starfutxz" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
                         <i class="fa-brands fa-github"></i>
@@ -665,22 +571,6 @@
                     <i class="fa-solid fa-chevron-right"></i>
                 </span>
             </a>
-
-            <!-- [EDITAR] Botão de copiar e-mail (altera o endereço também no script em baixo) -->
-            <button type="button" id="copy-email-btn" class="link-item" aria-live="polite">
-                <span class="link-main">
-                    <span class="link-icon-box" id="email-icon-box">
-                        <i class="fa-regular fa-envelope" id="email-icon"></i>
-                    </span>
-                    <span class="link-copy">
-                        <span class="link-title" id="email-label">Copiar e-mail</span>
-                        <span class="link-subtitle" id="email-sub">ola@exemplo.com</span>
-                    </span>
-                </span>
-                <span class="link-trailing">
-                    <span class="copy-badge" id="email-badge">Copiar</span>
-                </span>
-            </button>
         </nav>
 
         <div class="profile-divider" role="separator"></div>
@@ -695,7 +585,7 @@
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
                     <i class="fa-brands fa-linkedin-in"></i>
                 </a>
-                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
+                <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
                     <i class="fa-brands fa-tiktok"></i>
                 </a>
                 <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Discord">
@@ -704,64 +594,9 @@
             </div>
 
             <!-- [EDITAR] Rodapé -->
-            <p class="footer-note">Feito por Tomás Ferreira • 2026</p>
+            <p class="footer-note">Feito por André • 2026</p>
         </footer>
     </main>
 
-    <script>
-        (function () {
-            // [EDITAR] Coloca aqui o teu e-mail real (igual ao que escreveste em #email-sub)
-            const EMAIL_ADDRESS = "ola@exemplo.com";
-
-            const copyBtn = document.getElementById("copy-email-btn");
-            const emailLabel = document.getElementById("email-label");
-            const emailSub = document.getElementById("email-sub");
-            const emailBadge = document.getElementById("email-badge");
-            const emailIcon = document.getElementById("email-icon");
-
-            if (!copyBtn) return;
-
-            let resetTimer = null;
-
-            function fallbackCopy(text) {
-                const helper = document.createElement("textarea");
-                helper.value = text;
-                helper.setAttribute("readonly", "");
-                helper.style.position = "fixed";
-                helper.style.opacity = "0";
-                document.body.appendChild(helper);
-                helper.select();
-                document.execCommand("copy");
-                document.body.removeChild(helper);
-            }
-
-            copyBtn.addEventListener("click", async () => {
-                try {
-                    if (navigator.clipboard && window.isSecureContext) {
-                        await navigator.clipboard.writeText(EMAIL_ADDRESS);
-                    } else {
-                        fallbackCopy(EMAIL_ADDRESS);
-                    }
-
-                    clearTimeout(resetTimer);
-                    copyBtn.classList.add("link-item--copied");
-                    emailLabel.textContent = "E-mail copiado";
-                    emailSub.textContent = "Pronto para colar na tua caixa de correio";
-                    emailBadge.textContent = "Copiado";
-                    emailIcon.className = "fa-solid fa-check";
-
-                    resetTimer = setTimeout(() => {
-                        copyBtn.classList.remove("link-item--copied");
-                        emailLabel.textContent = "Copiar e-mail";
-                        emailSub.textContent = EMAIL_ADDRESS;
-                        emailBadge.textContent = "Copiar";
-                        emailIcon.className = "fa-regular fa-envelope";
-                    }, 2400);
-                } catch (_) {
-                    emailSub.textContent = EMAIL_ADDRESS;
-                }
-            });
-        })();
-    </script>
 </body>
 </html>
