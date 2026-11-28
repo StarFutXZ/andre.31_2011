@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- [EDITAR] Título da aba do navegador -->
     <title>André — Links</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,30 +12,22 @@
 
     <style>
         :root {
-            /* Superfícies & Fundo */
             --bg-canvas: #07080c;
-            --bg-surface: rgba(14, 16, 23, 0.80);
-            --bg-surface-elevated: rgba(24, 27, 38, 0.88);
-            --bg-card: rgba(12, 14, 20, 0.56);
-            --bg-card-hover: rgba(22, 25, 36, 0.74);
-            --bg-card-active: rgba(16, 19, 28, 0.64);
+            --bg-surface: rgba(14, 16, 23, 0.72);
+            --bg-card: rgba(12, 14, 20, 0.52);
+            --bg-card-hover: rgba(22, 25, 36, 0.72);
+            --bg-card-active: rgba(16, 19, 28, 0.62);
 
-            /* Bordas & Linhas */
-            --border-subtle: rgba(255, 255, 255, 0.10);
-            --border-hover: rgba(255, 255, 255, 0.21);
-            --border-accent: rgba(129, 140, 248, 0.44);
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --border-hover: rgba(255, 255, 255, 0.24);
 
-            /* Texto */
             --text-primary: #f6f7fa;
-            --text-secondary: #b0b6c8;
-            --text-muted: #7a8196;
+            --text-secondary: #c4cadb;
+            --text-muted: #8a92a8;
 
-            /* Acento Editorial Subtil */
             --accent: #818cf8;
             --accent-soft: rgba(129, 140, 248, 0.18);
-            --accent-glow: rgba(99, 102, 241, 0.26);
 
-            /* Raios & Ritmo */
             --radius-panel: 26px;
             --radius-card: 15px;
             --radius-pill: 999px;
@@ -56,7 +47,7 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-canvas);
+            background: transparent;
             color: var(--text-primary);
             min-height: 100dvh;
             display: flex;
@@ -66,133 +57,65 @@
             position: relative;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
         }
 
-        /* Vídeo de fundo em loop a preencher o ecrã inteiro */
+        /* Vídeo em ecrã inteiro (z-index: 0 para não ficar tapado pelo html/body) */
         .bg-video {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100dvh;
             object-fit: cover;
-            z-index: -2;
+            z-index: 0;
             background-color: var(--bg-canvas);
             pointer-events: none;
         }
 
-        /* Camada escura semitransparente com desfoque subtil por cima do vídeo */
+        /* Overlay mais leve para o vídeo se ver claramente no fundo */
         .bg-video-overlay {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 1;
             pointer-events: none;
-            background:
-                radial-gradient(circle at 50% 18%, rgba(129, 140, 248, 0.10), transparent 58%),
-                linear-gradient(
-                    180deg,
-                    rgba(7, 8, 12, 0.62) 0%,
-                    rgba(7, 8, 12, 0.74) 55%,
-                    rgba(7, 8, 12, 0.84) 100%
-                );
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: linear-gradient(
+                180deg,
+                rgba(7, 8, 12, 0.34) 0%,
+                rgba(7, 8, 12, 0.48) 55%,
+                rgba(7, 8, 12, 0.62) 100%
+            );
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
         }
 
-        /* Iluminação ambiente contida e orgânica */
-        .ambient-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.28;
-            transform: translate3d(0, 0, 0);
-        }
-
-        .ambient-orb--primary {
-            width: min(520px, 85vw);
-            height: min(520px, 85vw);
-            top: -16%;
-            left: 50%;
-            margin-left: calc(min(520px, 85vw) * -0.5);
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.42), transparent 70%);
-            animation: driftTop 18s var(--ease-out) infinite alternate;
-        }
-
-        .ambient-orb--secondary {
-            width: min(380px, 70vw);
-            height: min(380px, 70vw);
-            bottom: -14%;
-            right: 8%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.14) 55%, transparent 75%);
-            animation: driftBottom 22s var(--ease-out) infinite alternate;
-        }
-
-        .ambient-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
-        }
-
-        @keyframes driftTop {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(0, 24px, 0) scale(1.05); }
-        }
-
-        @keyframes driftBottom {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(-24px, -18px, 0) scale(1.06); }
-        }
-
-        /* Contentor Principal */
+        /* Contentor Principal por cima do vídeo e do overlay */
         .profile-shell {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             width: 100%;
             max-width: 430px;
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.065) 0%,
-                rgba(255, 255, 255, 0.022) 100%
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.025) 100%
             ), var(--bg-surface);
-            backdrop-filter: blur(26px) saturate(140%);
-            -webkit-backdrop-filter: blur(26px) saturate(140%);
+            backdrop-filter: blur(22px) saturate(140%);
+            -webkit-backdrop-filter: blur(22px) saturate(140%);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-panel);
             padding: clamp(1.75rem, 5vw, 2.35rem) clamp(1.25rem, 4.5vw, 1.75rem);
             box-shadow:
-                0 1px 0 0 rgba(255, 255, 255, 0.10) inset,
-                0 26px 64px -14px rgba(0, 0, 0, 0.82),
-                0 0 0 1px rgba(0, 0, 0, 0.5);
+                0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+                0 26px 64px -14px rgba(0, 0, 0, 0.82);
             animation: panelEnter 0.65s var(--ease-out) both;
         }
 
         @keyframes panelEnter {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Cabeçalho do Perfil */
         .profile-header {
             display: flex;
             flex-direction: column;
@@ -209,9 +132,9 @@
             padding: 2px;
             background: linear-gradient(
                 145deg,
-                rgba(255, 255, 255, 0.36),
-                rgba(129, 140, 248, 0.65) 55%,
-                rgba(255, 255, 255, 0.12)
+                rgba(255, 255, 255, 0.4),
+                rgba(129, 140, 248, 0.7) 55%,
+                rgba(255, 255, 255, 0.14)
             );
             box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.75);
             margin-bottom: 1.1rem;
@@ -244,7 +167,7 @@
             padding: 0.25rem 0.7rem;
             border-radius: var(--radius-pill);
             background: rgba(10, 12, 18, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             font-size: 0.78rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -266,7 +189,6 @@
             color: var(--text-secondary);
         }
 
-        /* Lista de Links */
         .links-stack {
             display: flex;
             flex-direction: column;
@@ -288,35 +210,23 @@
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
             text-decoration: none;
-            font-family: inherit;
             font-size: 0.92rem;
             font-weight: 500;
-            text-align: left;
-            cursor: pointer;
             transition:
                 transform 0.22s var(--ease-out),
                 background-color 0.22s var(--ease-out),
-                border-color 0.22s var(--ease-out),
-                box-shadow 0.25s var(--ease-out);
+                border-color 0.22s var(--ease-out);
         }
 
         .link-item:hover {
             background: var(--bg-card-hover);
             border-color: var(--border-hover);
             transform: translateY(-1.5px);
-            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.75);
         }
 
         .link-item:active {
             transform: translateY(0) scale(0.988);
             background: var(--bg-card-active);
-            transition-duration: 0.09s;
-        }
-
-        .link-item:focus-visible {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
         .link-main {
@@ -333,20 +243,10 @@
             border-radius: 11px;
             display: grid;
             place-items: center;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-primary);
             font-size: 0.98rem;
-            transition:
-                transform 0.25s var(--ease-out),
-                background-color 0.25s var(--ease-out),
-                border-color 0.25s var(--ease-out),
-                color 0.25s var(--ease-out);
-        }
-
-        .link-item:hover .link-icon-box {
-            transform: scale(1.05);
-            border-color: rgba(255, 255, 255, 0.16);
         }
 
         .link-copy {
@@ -360,9 +260,6 @@
             font-size: 0.92rem;
             line-height: 1.25;
             color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .link-subtitle {
@@ -373,31 +270,14 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: color 0.2s var(--ease-out);
-        }
-
-        .link-item:hover .link-subtitle {
-            color: var(--text-secondary);
         }
 
         .link-trailing {
             flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
             font-size: 0.78rem;
             color: var(--text-muted);
-            transition:
-                transform 0.22s var(--ease-out),
-                color 0.22s var(--ease-out);
         }
 
-        .link-item:hover .link-trailing {
-            color: var(--text-primary);
-            transform: translateX(2px);
-        }
-
-        /* Separador & Rodapé Social */
         .profile-divider {
             height: 1px;
             background: linear-gradient(
@@ -424,51 +304,23 @@
             display: grid;
             place-items: center;
             background: rgba(12, 14, 20, 0.58);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-secondary);
             text-decoration: none;
             font-size: 0.95rem;
-            transition:
-                transform 0.2s var(--ease-out),
-                color 0.2s var(--ease-out),
-                background-color 0.2s var(--ease-out),
-                border-color 0.2s var(--ease-out);
+            transition: transform 0.2s var(--ease-out), color 0.2s var(--ease-out);
         }
 
         .social-btn:hover {
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.10);
-            border-color: var(--border-hover);
             transform: translateY(-2px);
-        }
-
-        .social-btn:active {
-            transform: scale(0.95);
-        }
-
-        .social-btn:focus-visible {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
         .footer-note {
             margin-top: 1.1rem;
             text-align: center;
             font-size: 0.74rem;
-            letter-spacing: 0.01em;
             color: var(--text-muted);
-        }
-
-        /* Respeito por preferência de movimento reduzido */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
         }
     </style>
 </head>
@@ -476,30 +328,25 @@
 
     <!-- Vídeo de fundo em loop -->
     <video
+        id="bg-video"
         class="bg-video"
-        src="https://files.catbox.moe/gc2ke0.mp4"
         autoplay
         muted
         loop
         playsinline
+        webkit-playsinline
         preload="auto"
         aria-hidden="true"
-    ></video>
+    >
+        <source src="https://files.catbox.moe/gc2ke0.mp4" type="video/mp4">
+    </video>
 
-    <!-- Camada escura semitransparente com desfoque subtil por cima do vídeo -->
+    <!-- Camada escura leve por cima do vídeo -->
     <div class="bg-video-overlay" aria-hidden="true"></div>
 
-    <div class="ambient-layer" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--primary"></div>
-        <div class="ambient-orb ambient-orb--secondary"></div>
-        <div class="ambient-grid"></div>
-    </div>
-
     <main class="profile-shell">
-        <!-- CABEÇALHO DO PERFIL -->
         <header class="profile-header">
             <div class="avatar-frame">
-                <!-- [EDITAR] Substitui src pela tua foto (ex: "avatar.jpg" ou URL da tua foto) -->
                 <img
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
                     alt="Foto de perfil"
@@ -507,24 +354,19 @@
                 >
             </div>
 
-            <!-- [EDITAR] O teu nome -->
             <h1 class="profile-name">André</h1>
 
-            <!-- [EDITAR] O teu @handle -->
             <div class="profile-meta">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span>@andre.31_2011</span>
             </div>
 
-            <!-- [EDITAR] A tua bio curta -->
             <p class="profile-bio">
                 Produto digital, interfaces limpas e projetos pessoais. Tudo o que estou a construir num só lugar.
             </p>
         </header>
 
-        <!-- LINKS -->
         <nav class="links-stack" aria-label="Links principais">
-            <!-- Instagram -->
             <a href="https://www.instagram.com/andre.31_2011?lqvp=MTRpOXZrd2ZxbzU5NA==" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
@@ -540,7 +382,6 @@
                 </span>
             </a>
 
-            <!-- TikTok -->
             <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
@@ -556,7 +397,6 @@
                 </span>
             </a>
 
-            <!-- [EDITAR] GitHub -->
             <a href="https://github.com/starfutxz" target="_blank" rel="noopener noreferrer" class="link-item">
                 <span class="link-main">
                     <span class="link-icon-box">
@@ -575,10 +415,8 @@
 
         <div class="profile-divider" role="separator"></div>
 
-        <!-- ÍCONES SOCIAIS NO RODAPÉ -->
         <footer aria-label="Redes sociais">
             <div class="social-bar">
-                <!-- [EDITAR] Redes sociais do rodapé -->
                 <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X (Twitter)">
                     <i class="fa-brands fa-x-twitter"></i>
                 </a>
@@ -593,10 +431,23 @@
                 </a>
             </div>
 
-            <!-- [EDITAR] Rodapé -->
             <p class="footer-note">Feito por André • 2026</p>
         </footer>
     </main>
 
+    <script>
+        // Garante que o vídeo arranca automaticamente no telemóvel
+        const video = document.getElementById("bg-video");
+        if (video) {
+            video.muted = true;
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    // Se o telemóvel estiver em modo Poupança de Bateria, arranca ao primeiro toque
+                    document.addEventListener("touchstart", () => video.play(), { once: true });
+                });
+            }
+        }
+    </script>
 </body>
 </html>
