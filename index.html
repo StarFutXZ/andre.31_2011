@@ -13,13 +13,13 @@
     <style>
         :root {
             --bg-canvas: #07080c;
-            --bg-surface: rgba(18, 20, 28, 0.76);
-            --bg-card: rgba(255, 255, 255, 0.03);
-            --bg-card-hover: rgba(255, 255, 255, 0.068);
+            --bg-surface: rgba(18, 20, 28, 0.78);
+            --bg-card: rgba(255, 255, 255, 0.032);
+            --bg-card-hover: rgba(255, 255, 255, 0.072);
             --bg-card-active: rgba(255, 255, 255, 0.045);
 
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.18);
+            --border-subtle: rgba(255, 255, 255, 0.085);
+            --border-hover: rgba(255, 255, 255, 0.19);
 
             --text-primary: #f6f7fa;
             --text-secondary: #a6acc0;
@@ -53,7 +53,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+            padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
             position: relative;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
@@ -72,26 +72,26 @@
         .ambient-orb {
             position: absolute;
             border-radius: 50%;
-            filter: blur(120px);
+            filter: blur(130px);
             opacity: 0.34;
             transform: translate3d(0, 0, 0);
         }
 
         .ambient-orb--primary {
-            width: min(520px, 85vw);
-            height: min(520px, 85vw);
+            width: min(560px, 85vw);
+            height: min(560px, 85vw);
             top: -16%;
             left: 50%;
-            margin-left: calc(min(520px, 85vw) * -0.5);
+            margin-left: calc(min(560px, 85vw) * -0.5);
             background: radial-gradient(circle, rgba(99, 102, 241, 0.42), transparent 70%);
             animation: driftTop 18s var(--ease-out) infinite alternate;
         }
 
         .ambient-orb--secondary {
-            width: min(380px, 70vw);
-            height: min(380px, 70vw);
+            width: min(420px, 70vw);
+            height: min(420px, 70vw);
             bottom: -14%;
-            right: 8%;
+            right: 10%;
             background: radial-gradient(circle, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.14) 55%, transparent 75%);
             animation: driftBottom 22s var(--ease-out) infinite alternate;
         }
@@ -100,11 +100,11 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
+                linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 32%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 32%, transparent 100%);
         }
 
         @keyframes driftTop {
@@ -125,7 +125,7 @@
             max-width: 430px;
             background: linear-gradient(
                 180deg,
-                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.055) 0%,
                 rgba(255, 255, 255, 0.015) 100%
             ), var(--bg-surface);
             backdrop-filter: blur(22px) saturate(130%);
@@ -241,13 +241,15 @@
             transition:
                 transform 0.22s var(--ease-out),
                 background-color 0.22s var(--ease-out),
-                border-color 0.22s var(--ease-out);
+                border-color 0.22s var(--ease-out),
+                box-shadow 0.25s var(--ease-out);
         }
 
         .link-item:hover {
             background: var(--bg-card-hover);
             border-color: var(--border-hover);
             transform: translateY(-1.5px);
+            box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
         }
 
         .link-item:active {
@@ -375,6 +377,51 @@
             text-align: center;
             font-size: 0.74rem;
             color: var(--text-muted);
+        }
+
+        /* Ajustes específicos para PC / ecrãs médios e grandes */
+        @media (min-width: 768px) {
+            .profile-shell {
+                max-width: 470px;
+                border-radius: 28px;
+                padding: 2.65rem 2.15rem;
+                box-shadow:
+                    0 1px 0 0 rgba(255, 255, 255, 0.10) inset,
+                    0 32px 80px -18px rgba(0, 0, 0, 0.85);
+            }
+
+            .avatar-frame {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-name {
+                font-size: 1.55rem;
+            }
+
+            .profile-bio {
+                max-width: 38ch;
+                font-size: 0.94rem;
+            }
+
+            .links-stack {
+                gap: 0.72rem;
+            }
+
+            .link-item {
+                padding: 0.96rem 1.15rem;
+            }
+
+            .link-icon-box {
+                width: 40px;
+                height: 40px;
+                font-size: 1.02rem;
+            }
+
+            .mini-link-btn {
+                padding: 0.46rem 0.95rem;
+                font-size: 0.8rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
