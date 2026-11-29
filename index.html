@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- [EDITAR] Título da página -->
     <title>André — Links</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,26 +13,22 @@
 
     <style>
         :root {
-            --bg-canvas: #07080c;
-            --bg-surface: rgba(18, 20, 28, 0.78);
-            --bg-card: rgba(255, 255, 255, 0.032);
-            --bg-card-hover: rgba(255, 255, 255, 0.072);
-            --bg-card-active: rgba(255, 255, 255, 0.045);
+            --bg-canvas: #08090d;
+            --bg-card: rgba(16, 18, 25, 0.78);
+            --bg-row: rgba(255, 255, 255, 0.025);
+            --bg-row-hover: rgba(255, 255, 255, 0.06);
 
-            --border-subtle: rgba(255, 255, 255, 0.085);
-            --border-hover: rgba(255, 255, 255, 0.19);
+            --line-soft: rgba(255, 255, 255, 0.075);
+            --line-hover: rgba(255, 255, 255, 0.16);
 
-            --text-primary: #f6f7fa;
-            --text-secondary: #a6acc0;
-            --text-muted: #70778c;
+            --ink-primary: #f5f6f9;
+            --ink-secondary: #9da3b6;
+            --ink-muted: #686e82;
 
-            --accent: #818cf8;
-            --accent-soft: rgba(129, 140, 248, 0.16);
-
-            --radius-panel: 26px;
-            --radius-card: 15px;
+            --radius-card: 24px;
+            --radius-item: 14px;
             --radius-pill: 999px;
-            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         *, *::before, *::after {
@@ -48,440 +45,295 @@
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-canvas);
-            color: var(--text-primary);
+            color: var(--ink-primary);
             min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
-            position: relative;
-            overflow-x: hidden;
+            padding: 1.5rem 1rem;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        /* Iluminação ambiente e grelha subtil */
-        .ambient-layer {
+        /* Luz ambiente muito discreta */
+        .subtle-glow {
             position: fixed;
-            inset: 0;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(680px, 95vw);
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(148, 163, 184, 0.08), transparent 70%);
+            filter: blur(70px);
             pointer-events: none;
             z-index: 0;
-            overflow: hidden;
         }
 
-        .ambient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(130px);
-            opacity: 0.34;
-            transform: translate3d(0, 0, 0);
-        }
-
-        .ambient-orb--primary {
-            width: min(560px, 85vw);
-            height: min(560px, 85vw);
-            top: -16%;
-            left: 50%;
-            margin-left: calc(min(560px, 85vw) * -0.5);
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.42), transparent 70%);
-            animation: driftTop 18s var(--ease-out) infinite alternate;
-        }
-
-        .ambient-orb--secondary {
-            width: min(420px, 70vw);
-            height: min(420px, 70vw);
-            bottom: -14%;
-            right: 10%;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.14) 55%, transparent 75%);
-            animation: driftBottom 22s var(--ease-out) infinite alternate;
-        }
-
-        .ambient-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-            background-size: 46px 46px;
-            mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 32%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 32%, transparent 100%);
-        }
-
-        @keyframes driftTop {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(0, 24px, 0) scale(1.05); }
-        }
-
-        @keyframes driftBottom {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(-24px, -18px, 0) scale(1.06); }
-        }
-
-        /* Contentor Principal (Mobile por defeito) */
-        .profile-shell {
+        /* Cartão principal minimalista */
+        .card {
             position: relative;
             z-index: 1;
             width: 100%;
-            max-width: 430px;
-            background: linear-gradient(
-                180deg,
-                rgba(255, 255, 255, 0.055) 0%,
-                rgba(255, 255, 255, 0.015) 100%
-            ), var(--bg-surface);
-            backdrop-filter: blur(22px) saturate(130%);
-            -webkit-backdrop-filter: blur(22px) saturate(130%);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-panel);
-            padding: clamp(1.75rem, 5vw, 2.35rem) clamp(1.25rem, 4.5vw, 1.75rem);
-            box-shadow:
-                0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
-                0 24px 60px -15px rgba(0, 0, 0, 0.75);
-            animation: panelEnter 0.65s var(--ease-out) both;
+            max-width: 420px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--line-soft);
+            border-radius: var(--radius-card);
+            padding: 2rem 1.4rem 1.4rem;
+            box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+            animation: enter 0.5s var(--ease) both;
         }
 
-        @keyframes panelEnter {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .profile-layout {
+        .card-body {
             display: flex;
             flex-direction: column;
+            gap: 1.65rem;
         }
 
-        .profile-header {
+        /* Perfil */
+        .profile {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            margin-bottom: 1.75rem;
         }
 
-        .avatar-frame {
-            position: relative;
-            width: 92px;
-            height: 92px;
-            border-radius: var(--radius-pill);
-            padding: 2px;
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.35),
-                rgba(129, 140, 248, 0.6) 55%,
-                rgba(255, 255, 255, 0.1)
-            );
-            box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.65);
-            margin-bottom: 1.1rem;
-        }
-
-        .avatar-img {
-            width: 100%;
-            height: 100%;
+        .avatar {
+            width: 84px;
+            height: 84px;
             border-radius: var(--radius-pill);
             object-fit: cover;
-            display: block;
-            background-color: #14161f;
-            border: 2px solid #0d0f15;
+            border: 1px solid var(--line-hover);
+            margin-bottom: 0.95rem;
+            background: #141720;
         }
 
-        .profile-name {
+        .name {
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-size: 1.42rem;
+            font-size: 1.35rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
+            letter-spacing: -0.02em;
             line-height: 1.2;
-            color: var(--text-primary);
         }
 
-        .profile-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            margin-top: 0.45rem;
-            padding: 0.25rem 0.7rem;
-            border-radius: var(--radius-pill);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--text-secondary);
+        .handle {
+            margin-top: 0.25rem;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
         }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            box-shadow: 0 0 8px var(--accent);
-        }
-
-        .profile-bio {
-            margin-top: 0.9rem;
-            max-width: 34ch;
-            font-size: 0.9rem;
+        .bio {
+            margin-top: 0.8rem;
+            max-width: 32ch;
+            font-size: 0.88rem;
             line-height: 1.55;
-            color: var(--text-secondary);
+            color: var(--ink-secondary);
         }
 
-        .links-column {
+        /* Links principais */
+        .links {
             display: flex;
             flex-direction: column;
+            gap: 0.6rem;
         }
 
-        .links-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-
-        .link-item {
-            position: relative;
+        .link-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.85rem;
-            width: 100%;
+            gap: 0.9rem;
             padding: 0.88rem 1rem;
-            border-radius: var(--radius-card);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
+            border-radius: var(--radius-item);
+            background: var(--bg-row);
+            border: 1px solid var(--line-soft);
+            color: var(--ink-primary);
             text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 500;
             transition:
-                transform 0.22s var(--ease-out),
-                background-color 0.22s var(--ease-out),
-                border-color 0.22s var(--ease-out),
-                box-shadow 0.25s var(--ease-out);
+                background-color 0.2s var(--ease),
+                border-color 0.2s var(--ease),
+                transform 0.2s var(--ease);
         }
 
-        .link-item:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-1.5px);
-            box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.7);
+        .link-row:hover {
+            background: var(--bg-row-hover);
+            border-color: var(--line-hover);
+            transform: translateY(-1px);
         }
 
-        .link-item:active {
-            transform: translateY(0) scale(0.988);
-            background: var(--bg-card-active);
+        .link-row:active {
+            transform: scale(0.99);
         }
 
-        .link-item:focus-visible {
+        .link-row:focus-visible {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
+            border-color: rgba(255, 255, 255, 0.35);
         }
 
-        .link-main {
+        .link-left {
             display: flex;
             align-items: center;
             gap: 0.85rem;
             min-width: 0;
         }
 
-        .link-icon-box {
+        .link-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--ink-primary);
             flex-shrink: 0;
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            display: grid;
-            place-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            color: var(--text-primary);
-            font-size: 0.98rem;
-            transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
         }
 
-        .link-item:hover .link-icon-box {
-            transform: scale(1.05);
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .link-copy {
+        .link-text {
             display: flex;
             flex-direction: column;
             min-width: 0;
         }
 
-        .link-title {
+        .link-label {
+            font-size: 0.9rem;
             font-weight: 600;
-            font-size: 0.92rem;
             line-height: 1.25;
-            color: var(--text-primary);
         }
 
-        .link-subtitle {
-            font-size: 0.77rem;
-            line-height: 1.35;
-            color: var(--text-muted);
-            margin-top: 0.14rem;
+        .link-desc {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            margin-top: 0.12rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .link-trailing {
-            flex-shrink: 0;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            transition: transform 0.22s var(--ease-out), color 0.22s var(--ease-out);
+        .link-arrow {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            transition: transform 0.2s var(--ease), color 0.2s var(--ease);
         }
 
-        .link-item:hover .link-trailing {
-            color: var(--text-primary);
+        .link-row:hover .link-arrow {
+            color: var(--ink-primary);
             transform: translateX(2px);
         }
 
         /* Botão pequeno da Steam */
-        .mini-link-row {
+        .steam-wrap {
             display: flex;
             justify-content: center;
-            margin-top: 0.95rem;
+            margin-top: 0.85rem;
         }
 
-        .mini-link-btn {
+        .steam-pill {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0.44rem 0.9rem;
+            gap: 0.42rem;
+            padding: 0.38rem 0.82rem;
             border-radius: var(--radius-pill);
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--line-soft);
+            color: var(--ink-secondary);
             text-decoration: none;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 500;
             transition:
-                transform 0.2s var(--ease-out),
-                color 0.2s var(--ease-out),
-                background-color 0.2s var(--ease-out),
-                border-color 0.2s var(--ease-out);
+                color 0.2s var(--ease),
+                border-color 0.2s var(--ease),
+                background-color 0.2s var(--ease);
         }
 
-        .mini-link-btn:hover {
-            color: var(--text-primary);
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-1px);
+        .steam-pill:hover {
+            color: var(--ink-primary);
+            border-color: var(--line-hover);
+            background: var(--bg-row);
         }
 
-        .mini-link-btn:active {
-            transform: scale(0.97);
-        }
-
-        .mini-link-btn:focus-visible {
+        .steam-pill:focus-visible {
             outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
+            border-color: rgba(255, 255, 255, 0.35);
         }
 
-        .profile-divider {
-            height: 1px;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                var(--border-subtle) 20%,
-                var(--border-subtle) 80%,
-                transparent
-            );
-            margin: 1.45rem 0 1.15rem;
-        }
-
-        .footer-note {
+        /* Rodapé */
+        .footer {
+            margin-top: 1.45rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line-soft);
             text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            font-size: 0.72rem;
+            color: var(--ink-muted);
         }
 
-        /* =========================================================
-           LAYOUT ESPECÍFICO PARA PC / DESKTOP (2 Colunas Equilibradas)
-           ========================================================= */
+        /* Layout em 2 colunas limpas no PC */
         @media (min-width: 768px) {
-            .profile-shell {
-                max-width: 820px;
-                border-radius: 30px;
-                padding: 2.75rem 2.75rem 2.1rem;
-                box-shadow:
-                    0 1px 0 0 rgba(255, 255, 255, 0.10) inset,
-                    0 36px 90px -20px rgba(0, 0, 0, 0.88);
+            body {
+                padding: 2.5rem 2rem;
             }
 
-            .profile-layout {
+            .card {
+                max-width: 760px;
+                padding: 2.5rem 2.5rem 1.65rem;
+                border-radius: 28px;
+            }
+
+            .card-body {
                 display: grid;
-                grid-template-columns: 1fr 1.25fr;
-                gap: 2.75rem;
+                grid-template-columns: 0.92fr 1.08fr;
+                gap: 2.4rem;
                 align-items: center;
             }
 
-            .profile-header {
+            .profile {
                 align-items: flex-start;
                 text-align: left;
-                margin-bottom: 0;
-                padding-right: 1.5rem;
-                border-right: 1px solid var(--border-subtle);
+                padding-right: 1.8rem;
+                border-right: 1px solid var(--line-soft);
             }
 
-            .avatar-frame {
-                width: 108px;
-                height: 108px;
-                margin-bottom: 1.25rem;
+            .avatar {
+                width: 96px;
+                height: 96px;
+                margin-bottom: 1.1rem;
             }
 
-            .profile-name {
-                font-size: 1.85rem;
+            .name {
+                font-size: 1.65rem;
             }
 
-            .profile-meta {
-                margin-top: 0.55rem;
-                font-size: 0.84rem;
-                padding: 0.3rem 0.8rem;
+            .bio {
+                max-width: 30ch;
+                font-size: 0.92rem;
             }
 
-            .profile-bio {
-                margin-top: 1.05rem;
-                max-width: 32ch;
-                font-size: 0.96rem;
-                line-height: 1.6;
+            .links {
+                gap: 0.7rem;
             }
 
-            .links-stack {
-                gap: 0.8rem;
+            .link-row {
+                padding: 0.96rem 1.1rem;
             }
 
-            .link-item {
-                padding: 1.05rem 1.25rem;
-                border-radius: 17px;
-            }
-
-            .link-icon-box {
-                width: 44px;
-                height: 44px;
-                border-radius: 13px;
-                font-size: 1.12rem;
-            }
-
-            .link-title {
-                font-size: 1rem;
-            }
-
-            .link-subtitle {
-                font-size: 0.82rem;
-            }
-
-            .mini-link-row {
+            .steam-wrap {
                 justify-content: flex-start;
-                margin-top: 1.1rem;
+                margin-top: 0.95rem;
             }
 
-            .mini-link-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.82rem;
-            }
-
-            .profile-divider {
-                margin: 2rem 0 1.25rem;
+            .footer {
+                margin-top: 1.85rem;
+                padding-top: 1.15rem;
             }
         }
 
@@ -496,99 +348,74 @@
 </head>
 <body>
 
-    <div class="ambient-layer" aria-hidden="true">
-        <div class="ambient-orb ambient-orb--primary"></div>
-        <div class="ambient-orb ambient-orb--secondary"></div>
-        <div class="ambient-grid"></div>
-    </div>
+    <div class="subtle-glow" aria-hidden="true"></div>
 
-    <main class="profile-shell">
-        <div class="profile-layout">
-            <!-- COLUNA ESQUERDA NO PC (TOPO NO TELEMÓVEL) -->
-            <header class="profile-header">
-                <div class="avatar-frame">
-                    <img
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
-                        alt="Foto de perfil"
-                        class="avatar-img"
-                    >
-                </div>
-
-                <h1 class="profile-name">André</h1>
-
-                <div class="profile-meta">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span>@andre.31_2011</span>
-                </div>
-
-                <p class="profile-bio">
+    <main class="card">
+        <div class="card-body">
+            <header class="profile">
+                <!-- [EDITAR] Caminho ou link da tua foto -->
+                <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+                    alt="Foto de perfil"
+                    class="avatar"
+                >
+                <!-- [EDITAR] Nome -->
+                <h1 class="name">André</h1>
+                <!-- [EDITAR] @handle -->
+                <p class="handle">@andre.31_2011</p>
+                <!-- [EDITAR] Bio curta -->
+                <p class="bio">
                     Produto digital, interfaces limpas e projetos pessoais. Tudo o que estou a construir num só lugar.
                 </p>
             </header>
 
-            <!-- COLUNA DIREITA NO PC (LINKS NO TELEMÓVEL) -->
-            <div class="links-column">
-                <nav class="links-stack" aria-label="Links principais">
-                    <a href="https://www.instagram.com/andre.31_2011?lqvp=MTRpOXZrd2ZxbzU5NA==" target="_blank" rel="noopener noreferrer" class="link-item">
-                        <span class="link-main">
-                            <span class="link-icon-box">
-                                <i class="fa-brands fa-instagram"></i>
-                            </span>
-                            <span class="link-copy">
-                                <span class="link-title">Instagram</span>
-                                <span class="link-subtitle">Bastidores, notas e partilhas diárias</span>
+            <section aria-label="Links">
+                <nav class="links">
+                    <a href="https://www.instagram.com/andre.31_2011?lqvp=MTRpOXZrd2ZxbzU5NA==" target="_blank" rel="noopener noreferrer" class="link-row">
+                        <span class="link-left">
+                            <i class="fa-brands fa-instagram link-icon" aria-hidden="true"></i>
+                            <span class="link-text">
+                                <span class="link-label">Instagram</span>
+                                <span class="link-desc">Bastidores, notas e partilhas diárias</span>
                             </span>
                         </span>
-                        <span class="link-trailing">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </span>
+                        <i class="fa-solid fa-chevron-right link-arrow" aria-hidden="true"></i>
                     </a>
 
-                    <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="link-item">
-                        <span class="link-main">
-                            <span class="link-icon-box">
-                                <i class="fa-brands fa-tiktok"></i>
-                            </span>
-                            <span class="link-copy">
-                                <span class="link-title">TikTok</span>
-                                <span class="link-subtitle">Vídeos curtos, novidades e conteúdo diário</span>
+                    <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="link-row">
+                        <span class="link-left">
+                            <i class="fa-brands fa-tiktok link-icon" aria-hidden="true"></i>
+                            <span class="link-text">
+                                <span class="link-label">TikTok</span>
+                                <span class="link-desc">Vídeos curtos, novidades e conteúdo diário</span>
                             </span>
                         </span>
-                        <span class="link-trailing">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </span>
+                        <i class="fa-solid fa-chevron-right link-arrow" aria-hidden="true"></i>
                     </a>
 
-                    <a href="https://www.snapchat.com/add/andre31_2011?share_id=nY_ELXYvpgs&locale=pt-PT" target="_blank" rel="noopener noreferrer" class="link-item">
-                        <span class="link-main">
-                            <span class="link-icon-box">
-                                <i class="fa-brands fa-snapchat"></i>
-                            </span>
-                            <span class="link-copy">
-                                <span class="link-title">Snapchat</span>
-                                <span class="link-subtitle">Adiciona-me e acompanha os snaps</span>
+                    <a href="https://www.snapchat.com/add/andre31_2011?share_id=nY_ELXYvpgs&locale=pt-PT" target="_blank" rel="noopener noreferrer" class="link-row">
+                        <span class="link-left">
+                            <i class="fa-brands fa-snapchat link-icon" aria-hidden="true"></i>
+                            <span class="link-text">
+                                <span class="link-label">Snapchat</span>
+                                <span class="link-desc">Adiciona-me e acompanha os snaps</span>
                             </span>
                         </span>
-                        <span class="link-trailing">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </span>
+                        <i class="fa-solid fa-chevron-right link-arrow" aria-hidden="true"></i>
                     </a>
                 </nav>
 
-                <div class="mini-link-row">
-                    <a href="https://steamcommunity.com/id/By_Andryx/" target="_blank" rel="noopener noreferrer" class="mini-link-btn">
-                        <i class="fa-brands fa-steam"></i>
+                <div class="steam-wrap">
+                    <a href="https://steamcommunity.com/id/By_Andryx/" target="_blank" rel="noopener noreferrer" class="steam-pill">
+                        <i class="fa-brands fa-steam" aria-hidden="true"></i>
                         <span>Steam</span>
                     </a>
                 </div>
-            </div>
+            </section>
         </div>
 
-        <div class="profile-divider" role="separator"></div>
-
-        <footer>
-            <p class="footer-note">Feito por André • 2026</p>
-        </footer>
+        <!-- [EDITAR] Texto do rodapé -->
+        <footer class="footer">Feito por André • 2026</footer>
     </main>
 
 </body>
