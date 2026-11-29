@@ -316,6 +316,49 @@
             transform: translateX(2px);
         }
 
+        /* Botão pequeno abaixo dos links */
+        .mini-link-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 0.95rem;
+        }
+
+        .mini-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: var(--radius-pill);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition:
+                transform 0.2s var(--ease-out),
+                color 0.2s var(--ease-out),
+                background-color 0.2s var(--ease-out),
+                border-color 0.2s var(--ease-out);
+        }
+
+        .mini-link-btn:hover {
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+        }
+
+        .mini-link-btn:active {
+            transform: scale(0.97);
+        }
+
+        .mini-link-btn:focus-visible {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
         .profile-divider {
             height: 1px;
             background: linear-gradient(
@@ -325,43 +368,10 @@
                 var(--border-subtle) 80%,
                 transparent
             );
-            margin: 1.55rem 0 1.25rem;
-        }
-
-        .social-bar {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-        }
-
-        .social-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition:
-                transform 0.2s var(--ease-out),
-                color 0.2s var(--ease-out),
-                background-color 0.2s var(--ease-out),
-                border-color 0.2s var(--ease-out);
-        }
-
-        .social-btn:hover {
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
+            margin: 1.35rem 0 1.2rem;
         }
 
         .footer-note {
-            margin-top: 1.1rem;
             text-align: center;
             font-size: 0.74rem;
             color: var(--text-muted);
@@ -453,27 +463,16 @@
             </a>
         </nav>
 
+        <div class="mini-link-row">
+            <a href="https://steamcommunity.com/id/By_Andryx/" target="_blank" rel="noopener noreferrer" class="mini-link-btn">
+                <i class="fa-brands fa-steam"></i>
+                <span>Steam</span>
+            </a>
+        </div>
+
         <div class="profile-divider" role="separator"></div>
 
-        <footer aria-label="Redes sociais">
-            <div class="social-bar">
-                <a href="https://github.com/starfutxz" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                    <i class="fa-brands fa-github"></i>
-                </a>
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X (Twitter)">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
-                <a href="https://vm.tiktok.com/ZN9P7nhmEQwBH-WaFzl/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
-                    <i class="fa-brands fa-tiktok"></i>
-                </a>
-                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Discord">
-                    <i class="fa-brands fa-discord"></i>
-                </a>
-            </div>
-
+        <footer>
             <p class="footer-note">Feito por André • 2026</p>
         </footer>
     </main>
