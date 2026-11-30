@@ -16,10 +16,10 @@
             --bg-canvas: #08090d;
             --bg-card: rgba(16, 18, 25, 0.78);
             --bg-row: rgba(255, 255, 255, 0.025);
-            --bg-row-hover: rgba(255, 255, 255, 0.06);
+            --bg-row-hover: rgba(255, 255, 255, 0.085);
 
             --line-soft: rgba(255, 255, 255, 0.075);
-            --line-hover: rgba(255, 255, 255, 0.16);
+            --line-hover: rgba(255, 255, 255, 0.24);
 
             --ink-primary: #f5f6f9;
             --ink-secondary: #9da3b6;
@@ -118,7 +118,7 @@
             height: 84px;
             border-radius: var(--radius-pill);
             object-fit: cover;
-            border: 1px solid var(--line-hover);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             margin-bottom: 0.95rem;
             background: #141720;
         }
@@ -145,7 +145,7 @@
             color: var(--ink-secondary);
         }
 
-        /* Links principais */
+        /* Links principais (botões grandes) */
         .links {
             display: flex;
             flex-direction: column;
@@ -164,24 +164,35 @@
             color: var(--ink-primary);
             text-decoration: none;
             transition:
-                background-color 0.2s var(--ease),
-                border-color 0.2s var(--ease),
-                transform 0.2s var(--ease);
+                background-color 0.22s var(--ease),
+                border-color 0.22s var(--ease),
+                transform 0.22s var(--ease),
+                box-shadow 0.24s var(--ease);
         }
 
         .link-row:hover {
             background: var(--bg-row-hover);
             border-color: var(--line-hover);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 26px -10px rgba(0, 0, 0, 0.75),
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+        }
+
+        .link-row:hover .link-icon {
+            transform: scale(1.08);
+            color: #ffffff;
         }
 
         .link-row:active {
-            transform: scale(0.99);
+            transform: translateY(0) scale(0.99);
+            box-shadow: none;
         }
 
         .link-row:focus-visible {
             outline: none;
-            border-color: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.38);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
         }
 
         .link-left {
@@ -197,6 +208,7 @@
             font-size: 1rem;
             color: var(--ink-primary);
             flex-shrink: 0;
+            transition: transform 0.22s var(--ease), color 0.22s var(--ease);
         }
 
         .link-text {
@@ -218,17 +230,22 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            transition: color 0.2s var(--ease);
+        }
+
+        .link-row:hover .link-desc {
+            color: var(--ink-secondary);
         }
 
         .link-arrow {
             font-size: 0.72rem;
             color: var(--ink-muted);
-            transition: transform 0.2s var(--ease), color 0.2s var(--ease);
+            transition: transform 0.22s var(--ease), color 0.22s var(--ease);
         }
 
         .link-row:hover .link-arrow {
             color: var(--ink-primary);
-            transform: translateX(2px);
+            transform: translateX(3px);
         }
 
         /* Botões pequenos abaixo dos links */
@@ -246,7 +263,7 @@
             gap: 0.42rem;
             padding: 0.38rem 0.82rem;
             border-radius: var(--radius-pill);
-            background: transparent;
+            background: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--line-soft);
             color: var(--ink-secondary);
             text-decoration: none;
@@ -256,23 +273,35 @@
                 color 0.2s var(--ease),
                 border-color 0.2s var(--ease),
                 background-color 0.2s var(--ease),
-                transform 0.2s var(--ease);
+                transform 0.2s var(--ease),
+                box-shadow 0.22s var(--ease);
         }
 
         .mini-pill:hover {
             color: var(--ink-primary);
             border-color: var(--line-hover);
-            background: var(--bg-row);
-            transform: translateY(-1px);
+            background: var(--bg-row-hover);
+            transform: translateY(-1.5px);
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.7);
+        }
+
+        .mini-pill:hover i {
+            transform: scale(1.1);
+        }
+
+        .mini-pill i {
+            transition: transform 0.2s var(--ease);
         }
 
         .mini-pill:active {
-            transform: scale(0.97);
+            transform: translateY(0) scale(0.97);
+            box-shadow: none;
         }
 
         .mini-pill:focus-visible {
             outline: none;
-            border-color: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.38);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
         }
 
         /* Rodapé */
